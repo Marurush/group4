@@ -1,0 +1,742 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body,input,select,textarea,button{font-family:'Sarabun',var(--font-sans),sans-serif}
+.ah{background:#1a2332;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ah h1{font-size:16px;font-weight:600;color:#fff;flex:1;line-height:1.3}
+.ah p{font-size:12px;color:#94a3b8;margin-top:1px}
+.btn-add{padding:6px 13px;font-size:13px;background:#3b82f6;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.btn-add:hover{background:#2563eb}
+.btn-save{padding:6px 13px;font-size:13px;background:#16a34a;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.btn-save:hover{background:#15803d}
+.save-state{font-size:11px;color:#94a3b8;margin-left:4px;min-width:160px}
+.tb{display:flex;gap:5px;flex-wrap:wrap;padding:7px 12px;border-bottom:0.5px solid var(--color-border-tertiary);align-items:center;background:var(--color-background-secondary)}
+.sbox{flex:1;min-width:140px;position:relative}
+.sbox input{width:100%;padding:5px 8px 5px 26px;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-primary);color:var(--color-text-primary)}
+.si{position:absolute;left:7px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--color-text-tertiary)}
+.sel{padding:4px 7px;font-size:12px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-primary);color:var(--color-text-primary)}
+.sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:5px;padding:6px 12px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.sc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:5px 8px;text-align:center}
+.sc .n{font-size:17px;font-weight:600}.sc .l{font-size:11px;color:var(--color-text-secondary)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:980px}
+th{background:#1e2d40;color:#cbd5e1;font-weight:600;font-size:11px;padding:6px;border-bottom:1px solid #334155;text-align:left;white-space:normal;line-height:1.3;position:sticky;top:0;z-index:2;vertical-align:top}
+td{padding:5px 6px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:middle;font-size:12px;word-break:break-word;overflow-wrap:break-word}
+tr.row-default:hover td{background:var(--color-background-secondary)}
+tr.row-green td{background:#dcfce7 !important;color:#14532d}
+tr.row-green .ied,tr.row-green select{color:#14532d}
+tr.row-red td{background:#fee2e2 !important;color:#7f1d1d}
+tr.row-red .ied,tr.row-red select{color:#7f1d1d}
+.bM{background:#dbeafe;color:#1e40af;display:inline-block;padding:1px 5px;border-radius:10px;font-size:11px;font-weight:500}
+.bL{background:#fef3c7;color:#92400e;display:inline-block;padding:1px 5px;border-radius:10px;font-size:11px;font-weight:500}
+.bXL{background:#fee2e2;color:#991b1b;display:inline-block;padding:1px 5px;border-radius:10px;font-size:11px;font-weight:500}
+.bS{background:#dcfce7;color:#166534;display:inline-block;padding:1px 5px;border-radius:10px;font-size:11px;font-weight:500}
+.sp{display:inline-flex;align-items:center;padding:2px 6px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:0.5px solid transparent;white-space:normal;line-height:1.3;text-align:left;max-width:140px}
+.s0{background:#ede9fe;color:#4c1d95;border-color:#a78bfa}
+.s1{background:#fef9c3;color:#713f12;border-color:#fde047}
+.s2{background:#ffedd5;color:#7c2d12;border-color:#fdba74}
+.s3{background:#fce7f3;color:#831843;border-color:#f9a8d4}
+.s4{background:#e0e7ff;color:#312e81;border-color:#a5b4fc}
+.s4a{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.s4b{background:#d1fae5;color:#064e3b;border-color:#6ee7b7}
+.s5{background:#dbeafe;color:#1e3a8a;border-color:#93c5fd}
+.s6{background:#f0fdf4;color:#14532d;border-color:#86efac}
+.ib{background:none;border:none;cursor:pointer;color:var(--color-text-tertiary);padding:2px 3px;border-radius:3px;font-size:13px;line-height:1}
+.ib:hover{color:var(--color-text-primary);background:var(--color-background-secondary)}
+.ied{width:100%;border:none;background:transparent;color:inherit;font-size:12px;font-family:'Sarabun',sans-serif;padding:0}
+.ied:focus{outline:1px solid #3b82f6;border-radius:3px;background:var(--color-background-primary);padding:1px 2px;color:var(--color-text-primary)}
+.cd-red{background:#fee2e2;color:#991b1b;padding:2px 5px;border-radius:4px;font-size:11px;font-weight:500;display:inline-block;white-space:nowrap}
+.cd-yellow{background:#fef3c7;color:#92400e;padding:2px 5px;border-radius:4px;font-size:11px;font-weight:500;display:inline-block;white-space:nowrap}
+.cd-ok{color:#16a34a;font-size:11px;display:inline-block;white-space:nowrap}
+.cd-done{color:#6b7280;font-size:11px;display:inline-block}
+.cd-none{color:var(--color-text-tertiary);font-size:11px}
+.fu-btn{padding:2px 7px;border-radius:10px;font-size:11px;font-weight:500;cursor:pointer;border:none;white-space:nowrap}
+.fu-red{background:#fee2e2;color:#991b1b}
+.fu-green{background:#bbf7d0;color:#14532d}
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.80);z-index:200;align-items:center;justify-content:center}
+.mo.open{display:flex}
+.md{background:#1e293b;border-radius:10px;border:1px solid #334155;width:min(580px,96vw);max-height:92vh;overflow-y:auto}
+.mh{padding:11px 15px;border-bottom:1px solid #334155;display:flex;justify-content:space-between;align-items:center}
+.mh h2{font-size:15px;font-weight:600;color:#f1f5f9}
+.cx{background:none;border:none;cursor:pointer;color:#94a3b8;font-size:18px;line-height:1}
+.cx:hover{color:#fff}
+.mb{padding:13px 15px}
+.fr{margin-bottom:10px}
+.fr label{display:block;font-size:12px;color:#94a3b8;margin-bottom:3px}
+.fr input,.fr select,.fr textarea{width:100%;padding:6px 9px;font-size:13px;border:1px solid #334155;border-radius:6px;background:#0f172a;color:#f1f5f9;font-family:'Sarabun',sans-serif}
+.fr textarea{resize:vertical;min-height:52px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mf{padding:10px 15px;border-top:1px solid #334155;display:flex;justify-content:flex-end;gap:7px}
+.bc{padding:6px 12px;font-size:13px;background:#334155;color:#cbd5e1;border:none;border-radius:6px;cursor:pointer}
+.bs{padding:6px 12px;font-size:13px;background:#3b82f6;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.bc:hover{background:#475569}.bs:hover{background:#2563eb}
+.sl{font-size:12px;font-weight:600;color:#60a5fa;border-bottom:1px solid #334155;padding-bottom:5px;margin:12px 0 9px}
+.hint{font-size:11px;color:#64748b;margin-top:2px}
+.sm-opt{text-align:left;padding:8px 12px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#f1f5f9;cursor:pointer;font-size:13px;font-family:'Sarabun',sans-serif;display:flex;align-items:flex-start;gap:7px;width:100%;margin-bottom:5px;line-height:1.35}
+.sm-opt:hover{background:#1e293b;border-color:#3b82f6}.sm-opt.cur{background:#1e3a8a;border-color:#3b82f6;font-weight:600}
+.sm-sub{padding-left:24px;margin-bottom:5px;display:none}
+.sm-sub.show{display:block}
+.sm-sub .sm-opt{font-size:12px;padding:6px 10px}
+.yr-grp{background:#0f172a;border-bottom:0.5px solid #334155;padding:3px 12px;font-size:11px;color:#60a5fa;font-weight:600;letter-spacing:.5px}
+.ysel{position:relative}
+.ysel-btn{cursor:pointer;white-space:nowrap;min-width:72px;text-align:left;appearance:none;-webkit-appearance:none;-moz-appearance:none;background-color:#ffffff;color:#1e293b;box-shadow:none;outline:none}
+.ysel-dd{display:none;position:absolute;top:calc(100% + 4px);left:0;background-color:#ffffff;border:1px solid #cbd5e1;border-radius:6px;padding:6px;z-index:50;min-width:130px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.ysel-dd.open{display:block}
+.ysel-opt{display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 4px;border-radius:4px;cursor:pointer;color:#1e293b}
+.ysel-opt:hover{background-color:#f1f5f9}
+.ysel-actions{border-top:1px solid #e2e8f0;margin-top:4px;padding-top:4px;text-align:right}
+.ysel-clear{background:none;border:none;color:#3b82f6;font-size:11px;cursor:pointer;padding:2px 4px}
+</style>
+
+<div class="ah">
+  <div style="flex:1">
+    <h1>📋 สารบบคำร้อง สคส.๑ กคส.๔</h1>
+    <p>ตรวจสอบการละเมิดสิทธิมนุษยชน · กดปุ่ม "บันทึก" เพื่อบันทึกข้อมูล · 22 มิ.ย. 2569</p>
+  </div>
+  <span class="save-state" id="saveState">กำลังโหลด...</span>
+  <button class="btn-save" onclick="doSave(true)">💾 บันทึก</button>
+  <button class="btn-add" onclick="openAdd()">＋ เพิ่มคำร้อง</button>
+</div>
+
+<div class="tb">
+  <div class="sbox"><span class="si">🔍</span><input type="text" id="q" placeholder="ค้นหา เลขคำร้อง / เรื่อง / ผู้รับผิดชอบ..." oninput="ft()"></div>
+  <select class="sel" id="fst" onchange="ft()">
+    <option value="">ทุกสถานะ</option>
+    <option value="0">1. ยกร่างแนวทาง</option>
+    <option value="1">2. แสวงหาข้อเท็จจริง</option>
+    <option value="2">3. ยกร่างรายงาน</option>
+    <option value="3">4. ปรับแก้ตามผู้บังคับบัญชา</option>
+    <option value="4">5. เข้าที่ประชุมคุ้มครองฯ</option>
+    <option value="4a">5.1 ที่ประชุมไม่เห็นชอบ</option>
+    <option value="4b">5.2 ที่ประชุมเห็นชอบ</option>
+    <option value="5">6. เสนอประธานลงนาม</option>
+    <option value="6">7. แจ้งผลและติดตาม</option>
+  </select>
+  <select class="sel" id="flv" onchange="ft()">
+    <option value="">ทุกระดับ</option>
+    <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option>
+  </select>
+  <div class="ysel" id="fyrWrap">
+    <button type="button" class="sel ysel-btn" id="fyrBtn" onclick="toggleYrDD(event)">ทุกปี ▾</button>
+    <div class="ysel-dd" id="fyrDD">
+      <label class="ysel-opt"><input type="checkbox" value="2561" onchange="onYrChange()"> 2561</label>
+      <label class="ysel-opt"><input type="checkbox" value="2563" onchange="onYrChange()"> 2563</label>
+      <label class="ysel-opt"><input type="checkbox" value="2564" onchange="onYrChange()"> 2564</label>
+      <label class="ysel-opt"><input type="checkbox" value="2565" onchange="onYrChange()"> 2565</label>
+      <label class="ysel-opt"><input type="checkbox" value="2566" onchange="onYrChange()"> 2566</label>
+      <label class="ysel-opt"><input type="checkbox" value="2567" onchange="onYrChange()"> 2567</label>
+      <label class="ysel-opt"><input type="checkbox" value="2568" onchange="onYrChange()"> 2568</label>
+      <label class="ysel-opt"><input type="checkbox" value="2569" onchange="onYrChange()"> 2569</label>
+      <div class="ysel-actions"><button type="button" class="ysel-clear" onclick="clearYr()">ล้างปีที่เลือก</button></div>
+    </div>
+  </div>
+  <select class="sel" id="foff" onchange="ft()">
+    <option value="">ทุกคน</option>
+    <option value="ภารณี">ภารณี</option>
+    <option value="สมพงษ์">สมพงษ์</option>
+    <option value="สิริวิมล">สิริวิมล</option>
+    <option value="อัญชลี">อัญชลี</option>
+  </select>
+</div>
+<div class="sb" id="sb"></div>
+
+<div class="tw"><table>
+<thead><tr>
+  <th style="width:26px">ที่</th>
+  <th style="width:96px">เลขคำร้อง</th>
+  <th style="width:34px">ระดับ</th>
+  <th style="min-width:200px">เรื่อง</th>
+  <th style="width:78px">ผู้รับผิดชอบ</th>
+  <th style="width:70px">วันรับแฟ้ม</th>
+  <th style="width:74px">ครบแสวงหา</th>
+  <th style="width:74px">ครบร่างรายงาน</th>
+  <th style="width:64px">คงเหลือ</th>
+  <th style="width:70px">วันเสนอร่าง</th>
+  <th style="width:70px">กสม.<br>ออกรายงาน</th>
+  <th style="width:122px">สถานะ</th>
+  <th style="width:76px">เลขรายงาน</th>
+  <th style="width:60px">ติดตามผล</th>
+  <th style="width:46px">จัดการ</th>
+</tr></thead>
+<tbody id="tbd"></tbody>
+</table></div>
+
+<!-- ADD MODAL -->
+<div class="mo" id="amd">
+<div class="md">
+  <div class="mh"><h2 id="mtitle">เพิ่มคำร้องใหม่</h2><button class="cx" onclick="closeA()">✕</button></div>
+  <div class="mb">
+    <div class="fg">
+      <div class="fr"><label>เลขคำร้อง *</label><input id="f_n" placeholder="เช่น 123/2568"></div>
+      <div class="fr"><label>ระดับ</label>
+        <select id="f_lv"><option value="S">S (90 วัน)</option><option value="M" selected>M (120 วัน)</option><option value="L">L (120 วัน)</option><option value="XL">XL (180 วัน)</option></select>
+      </div>
+    </div>
+    <div class="fr"><label>เรื่อง *</label><textarea id="f_s" rows="3" placeholder="สิทธิ... กรณีกล่าวอ้างว่า..."></textarea></div>
+    <div class="fg">
+      <div class="fr"><label>ผู้รับผิดชอบ</label>
+        <select id="f_o_sel" onchange="handleOffSelect('f')">
+          <option value="">-- เลือก --</option>
+          <option>ภารณี</option><option>สมพงษ์</option><option>สิริวิมล</option><option>อัญชลี</option>
+          <option value="__custom__">+ พิมพ์ชื่อใหม่...</option>
+        </select>
+        <input id="f_o_cus" placeholder="พิมพ์ชื่อ" style="display:none;margin-top:5px">
+      </div>
+      <div class="fr"><label>วันที่รับแฟ้ม</label><input type="date" id="f_d"></div>
+    </div>
+    <div class="fg">
+      <div class="fr"><label>สถานะ</label><select id="f_st"></select></div>
+      <div class="fr"><label>หมายเหตุ</label><input id="f_nt" placeholder="รายละเอียดเพิ่มเติม"></div>
+    </div>
+  </div>
+  <div class="mf"><button class="bc" onclick="closeA()">ยกเลิก</button><button class="bs" onclick="saveR()">✓ บันทึก</button></div>
+</div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="mo" id="emd">
+<div class="md" style="width:min(640px,96vw)">
+  <div class="mh"><h2 id="etitle">แก้ไขคำร้อง</h2><button class="cx" onclick="closeE()">✕</button></div>
+  <div class="mb">
+    <div class="sl">ข้อมูลพื้นฐาน</div>
+    <div class="fg">
+      <div class="fr"><label>เลขคำร้อง</label><input id="e_n"></div>
+      <div class="fr"><label>ระดับ</label>
+        <select id="e_lv"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select>
+      </div>
+    </div>
+    <div class="fr"><label>เรื่อง</label><textarea id="e_s" rows="3"></textarea></div>
+    <div class="fg">
+      <div class="fr"><label>ผู้รับผิดชอบ</label>
+        <select id="e_o_sel" onchange="handleOffSelect('e')">
+          <option value="">-- เลือก --</option>
+          <option>ภารณี</option><option>สมพงษ์</option><option>สิริวิมล</option><option>อัญชลี</option>
+          <option value="__custom__">+ พิมพ์ชื่อใหม่...</option>
+        </select>
+        <input id="e_o_cus" placeholder="พิมพ์ชื่อ" style="display:none;margin-top:5px">
+      </div>
+      <div class="fr"><label>วันที่รับแฟ้ม</label><input type="date" id="e_d" oninput="acEdit()"></div>
+    </div>
+    <div class="sl">วันที่เกี่ยวข้องและการขยายเวลา</div>
+    <div class="fg">
+      <div class="fr"><label>วันขยาย – แสวงหา (วัน)</label><input type="number" id="e_ext" min="0" placeholder="0" oninput="acEdit()"><div class="hint">M ≤1 ครั้ง · L ≤3 ครั้ง</div></div>
+      <div class="fr"><label>วันขยาย – ร่างรายงาน (วัน)</label><input type="number" id="e_ext2" min="0" placeholder="0" oninput="acEdit()"><div class="hint">ส่งผลต่อวันครบร่างรายงาน</div></div>
+    </div>
+    <div class="fg">
+      <div class="fr"><label>วันครบแสวงหา (แก้ไขได้)</label><input type="date" id="e_d1"></div>
+      <div class="fr"><label>วันครบร่างรายงาน (แก้ไขได้)</label><input type="date" id="e_d2"></div>
+    </div>
+    <div class="fg">
+      <div class="fr"><label>วันเสนอร่าง กสม.</label><input type="date" id="e_d3"></div>
+      <div class="fr"><label>วัน กสม. ออกรายงาน</label><input type="date" id="e_d4"></div>
+    </div>
+    <div class="sl">สถานะและรายงาน</div>
+    <div class="fg">
+      <div class="fr"><label>สถานะ</label><select id="e_st"></select></div>
+      <div class="fr"><label>เลขที่รายงาน</label><input id="e_r"></div>
+    </div>
+    <div class="fg">
+      <div class="fr"><label>วันมีมติเห็นชอบ</label><input id="e_rd"></div>
+      <div class="fr"><label>หมายเหตุ</label><input id="e_nt"></div>
+    </div>
+  </div>
+  <div class="mf"><button class="bc" onclick="closeE()">ยกเลิก</button><button class="bs" onclick="saveEdit()">✓ บันทึก</button></div>
+</div>
+</div>
+
+<!-- STATUS MODAL -->
+<div class="mo" id="smd">
+<div class="md" style="width:min(420px,96vw)">
+  <div class="mh"><h2>อัปเดตสถานะ</h2><button class="cx" onclick="closeSt()">✕</button></div>
+  <div class="mb">
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:10px" id="stSub"></p>
+    <div id="stOpts"></div>
+  </div>
+  <div class="mf"><button class="bc" onclick="closeSt()">ปิด</button></div>
+</div>
+</div>
+
+<script>
+// ─── Config ──────────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'saraban-kks4-v9';
+const ST = {
+  '0': {l:'1. ยกร่างแนวทาง',             c:'s0', remDone:false, done:false},
+  '1': {l:'2. แสวงหาข้อเท็จจริง',         c:'s1', remDone:false, done:false},
+  '2': {l:'3. ยกร่างรายงาน',               c:'s2', remDone:false, done:false},
+  '3': {l:'4. ปรับแก้ตามผู้บังคับบัญชา',  c:'s3', remDone:true,  done:false},
+  '4': {l:'5. เข้าที่ประชุมคุ้มครองฯ',    c:'s4', remDone:true,  done:false},
+  '4a':{l:'5.1 ที่ประชุมไม่เห็นชอบ ปรับแก้',c:'s4a',remDone:true, done:false},
+  '4b':{l:'5.2 ที่ประชุมเห็นชอบ ปรับแก้เล็กน้อย',c:'s4b',remDone:true,done:false},
+  '5': {l:'6. เสนอประธานลงนาม',           c:'s5', remDone:true,  done:false},
+  '6': {l:'7. แจ้งผลและติดตาม',           c:'s6', remDone:true,  done:true}
+};
+const ST_ORDER = ['0','1','2','3','4','4a','4b','5','6'];
+const DF = {S:60,M:90,L:90,XL:150};   // แสวงหา
+const DW = 30;                          // เขียนรายงาน
+const BASE_OFFICERS = ['ภารณี','สมพงษ์','สิริวิมล','อัญชลี'];
+
+// ─── Storage (3-tier fallback) ────────────────────────────────────────────────
+const store = {
+  async set(v){
+    const s = JSON.stringify(v);
+    // Tier1: window.storage (artifact persistent storage)
+    try{ if(window.storage){await window.storage.set(STORAGE_KEY,s,false);return true;} }catch(e){}
+    // Tier2: localStorage
+    try{ localStorage.setItem(STORAGE_KEY,s);return true; }catch(e){}
+    // Tier3: sessionStorage
+    try{ sessionStorage.setItem(STORAGE_KEY,s);return true; }catch(e){}
+    return false;
+  },
+  async get(){
+    try{ if(window.storage){const r=await window.storage.get(STORAGE_KEY,false);if(r&&r.value)return r.value;} }catch(e){}
+    try{ const v=localStorage.getItem(STORAGE_KEY);if(v)return v; }catch(e){}
+    try{ const v=sessionStorage.getItem(STORAGE_KEY);if(v)return v; }catch(e){}
+    return null;
+  }
+};
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+function addD(s,n){if(!s||n==null)return'';const d=new Date(s);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function calcDD(r){
+  const f=(DF[r.lv]||90)+(parseInt(r.ext)||0);
+  const t=f+DW+(parseInt(r.ext2)||0);
+  return{dd1:r.dd1_ov||addD(r.date,f),dd2:r.dd2_ov||addD(r.date,t)};
+}
+function fmtD(s){
+  if(!s)return'-';
+  try{const d=new Date(s);if(isNaN(d))return s;
+    const m=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    return`${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear()+543-2500}`;}catch{return s;}
+}
+function fmtDCE(s){
+  if(!s)return'-';
+  try{const d=new Date(s);if(isNaN(d))return s;
+    const m=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    return`${d.getDate()} ${m[d.getMonth()]} ${d.getFullYear()}`;}catch{return s;}
+}
+function remDiff(r){const{dd2}=calcDD(r);if(!dd2)return null;const n=new Date();n.setHours(0,0,0,0);return Math.ceil((new Date(dd2)-n)/86400000);}
+function remainCell(r){
+  if(ST[r.st].remDone)return'<span class="cd-done">เสร็จสิ้น</span>';
+  const d=remDiff(r);if(d===null)return'<span class="cd-none">-</span>';
+  if(d<0)return`<span class="cd-red">เกิน ${Math.abs(d)} วัน</span>`;
+  if(d<=14)return`<span class="cd-red">${d} วัน</span>`;
+  if(d<=30)return`<span class="cd-yellow">${d} วัน</span>`;
+  return`<span class="cd-ok">${d} วัน</span>`;
+}
+function rowCls(r){
+  if(r.fu)return'row-green';
+  if(!ST[r.st].remDone){const d=remDiff(r);if(d!==null&&d<=14)return'row-red';}
+  return'row-default';
+}
+function getYr(num){const m=num.match(/(\d{4})/g);return m?m[m.length-1]:'';}
+function numSort(a,b){
+  const ya=getYr(a.num)||'0',yb=getYr(b.num)||'0';
+  if(ya!==yb)return ya.localeCompare(yb);
+  const na=parseInt((a.num.match(/^(\d+)/)||['0'])[0]);
+  const nb=parseInt((b.num.match(/^(\d+)/)||['0'])[0]);
+  return na-nb;
+}
+
+// ─── Year filter (multi-select) ────────────────────────────────────────────────
+let selectedYrs=[];
+function toggleYrDD(e){
+  e.stopPropagation();
+  document.getElementById('fyrDD').classList.toggle('open');
+}
+function onYrChange(){
+  selectedYrs=[...document.querySelectorAll('#fyrDD input[type=checkbox]:checked')].map(c=>c.value);
+  updateYrBtn();
+  ft();
+}
+function clearYr(){
+  document.querySelectorAll('#fyrDD input[type=checkbox]').forEach(c=>c.checked=false);
+  selectedYrs=[];
+  updateYrBtn();
+  ft();
+}
+function updateYrBtn(){
+  document.getElementById('fyrBtn').textContent=(selectedYrs.length?selectedYrs.join(', '):'ทุกปี')+' ▾';
+}
+document.addEventListener('click',e=>{
+  const wrap=document.getElementById('fyrWrap');
+  if(wrap&&!wrap.contains(e.target))document.getElementById('fyrDD').classList.remove('open');
+});
+
+// ─── Officers list (dynamic) ──────────────────────────────────────────────────
+let officers = [...BASE_OFFICERS];
+function rebuildOffFilter(){
+  const sel=document.getElementById('foff');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">ทุกคน</option>'+officers.map(o=>`<option value="${o}">${o}</option>`).join('');
+  if(cur)sel.value=cur;
+}
+function rebuildOffModal(pfx){
+  const sel=document.getElementById(`${pfx}_o_sel`);
+  const cur=sel.value;
+  sel.innerHTML='<option value="">-- เลือก --</option>'+
+    officers.map(o=>`<option value="${o}">${o}</option>`).join('')+
+    '<option value="__custom__">+ พิมพ์ชื่อใหม่...</option>';
+  if(cur)sel.value=cur;
+}
+function recomputeOfficers(){
+  const set=new Set(BASE_OFFICERS);
+  recs.forEach(r=>{ if(r.off && !r.off.includes(' / ')) set.add(r.off); });
+  officers=[...set];
+  rebuildOffFilter();
+  rebuildOffModal('f');
+  rebuildOffModal('e');
+}
+
+// ─── Status selects (shared) ──────────────────────────────────────────────────
+function stOpts(){
+  return ST_ORDER.map(k=>`<option value="${k}">${ST[k].l}</option>`).join('');
+}
+function initStSelects(){
+  document.getElementById('f_st').innerHTML=stOpts();
+  document.getElementById('e_st').innerHTML=stOpts();
+}
+
+// ─── Data ─────────────────────────────────────────────────────────────────────
+const DEFAULT_RECS=[
+{id:100,num:"141/2561",lv:"M",sub:"สิทธิเด็ก กรณีกล่าวอ้างว่าครูลงโทษนักเรียนด้วยการสั่งถอดกางเกงต่อหน้าสาธารณชน",off:"สมพงษ์",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ยุติการติดตาม",fu:false},
+{id:101,num:"123/2563",lv:"M",sub:"การเลือกปฏิบัติโดยเป็นธรรมระหว่างเพศ กรณีกล่าวอ้างว่า ศูนย์บริจาคโลหิตแห่งชาติไม่รับบริจาคโลหิตกลุ่มหลากหลายเพศ",off:"อัญชลี",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:102,num:"11/2564",lv:"M",sub:"การเลือกปฏิบัติโดยไม่เป็นธรรมต่อบุคคลด้วยเหตุแห่งสุขภาพ กรณีสถานปฏิบัติธรรมกำหนดหลักเกณฑ์การบวชพุทธสาวิกาศีล ๑๐ โดยอาศัยผลการตรวจเชื้อเอชไอวี (HIV)",off:"อัญชลี",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ยุติการติดตาม",fu:false},
+{id:103,num:"26/2565",lv:"M",sub:"การเลือกปฏิบัติ กรณีกล่าวอ้างว่า พนักงานบริการ (sex worker) ไม่ได้รับเงินเยียวยาจากมาตรการรัฐในช่วง COVID-19",off:"สมพงษ์",date:"2024-06-04",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"รับแฟ้มไม่มีหนังสือส่งมอบ รง.357/2567",fu:false},
+{id:104,num:"64/2565",lv:"M",sub:"สิทธิและเสรีภาพในชีวิตและร่างกายอันเกี่ยวเนื่องกับสิทธิสตรี กรณีกล่าวอ้างว่า อาจารย์มีพฤติกรรมคุกคามทางเพศนักเรียนหญิง (รวมกับ 194/64)",off:"อัญชลี",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ประสานเสร็จแล้ว ไม่มีติดตาม",fu:false},
+{id:105,num:"70/2565",lv:"M",sub:"สิทธิทางการศึกษาอันเกี่ยวเนื่องกับสิทธิเด็ก กรณีกล่าวอ้างว่า สำนักงานเขตพื้นที่การศึกษาประถมศึกษาปทุมธานี เขต 2 ยกเลิกระเบียนแสดงผลการเรียนหลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน (ปพ. 1)",off:"สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:106,num:"80/2565",lv:"M",sub:"สิทธิเด็ก กรณีขอให้ติดตามความคืบหน้าในการแก้ไขปัญหาสถานสงเคราะห์เด็กในอำเภอสังขละบุรี",off:"สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:107,num:"85/2565",lv:"M",sub:"สิทธิในการศึกษา กรณีกล่าวอ้างว่ากระบวนการคัดเลือกนักเรียน ม.3 เดิม ต่อ ม.4 โรงเรียนหอวังกระทบสิทธิในการศึกษาต่อ",off:"สมพงษ์",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ยุติการติดตาม",fu:false},
+{id:108,num:"103/2565",lv:"M",sub:"สิทธิเด็ก อันเกี่ยวเนื่องกับสิทธิทางการศึกษา กรณีกล่าวอ้างว่าเด็กอายุ ๑๔ ปี ฆ่าตัวตายจากปัญหาครอบครัวและถูกอาจารย์ที่ปรึกษากดดันให้ย้ายโรงเรียน (รวมกับ 105/65)",off:"สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:109,num:"105/2565",lv:"M",sub:"สิทธิเด็กอันเกี่ยวกับสิทธิในการศึกษา กรณีขอให้ตรวจสอบการละเมิดสิทธิมนุษยชน เด็กหญิงอายุ ๑๔ ปี ในพื้นที่จังหวัดพัทลุง กระทำอัตวินิบาตกรรม (รวมกับ 103/65)",off:"สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:110,num:"110/2565",lv:"M",sub:"สิทธิและเสรีภาพในชีวิตและร่างกาย กรณีเสนอปัญหาพร้อมข้อเสนอแนะเพื่อดำเนินการตามพระราชบัญญัติคุ้มครองผู้กระทำความรุนแรงในครอบครัว พ.ศ. 2550 (พิจารณารวมกับ คร 220/2564)",off:"สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:111,num:"115/2565",lv:"M",sub:"สิทธิและเสรีภาพในชีวิตร่างกายอันเกี่ยวเนื่องกับสิทธิเด็ก กรณีกล่าวอ้างว่าถูกบุคคลในครอบครัวกระทำอนาจาร",off:"สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ยุติการติดตาม",fu:false},
+{id:112,num:"130/2565",lv:"M",sub:"สิทธิเด็ก อันเกี่ยวเนื่องกับสิทธิและเสรีภาพในชีวิตและร่างกาย กรณีกล่าวอ้างว่าหน่วยงานของรัฐละเลยการทำหน้าที่ตามมติที่ประชุมคณะกรรมการคุ้มครองเด็กแห่งชาติในการคุ้มครองเด็กจากการล่วงละเมิดทางเพศในสถานศึกษา",off:"สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:113,num:"133/2565",lv:"M",sub:"สิทธิในการจัดการศึกษาขั้นพื้นฐาน กรณีกล่าวอ้างว่า หน่วยงานของรัฐออกกฎกระทรวงที่จำกัดสิทธิในการจัดการศึกษาของศูนย์การเรียน (รวม 133,137,171/2565)",off:"สมพงษ์ / สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:114,num:"137/2565",lv:"M",sub:"สิทธิในการจัดการศึกษาขั้นพื้นฐาน กรณีกล่าวอ้างว่า กฎกระทรวงว่าด้วยสิทธิขององค์กรชุมชนและองค์กรเอกชนในการจัดการศึกษาขั้นพื้นฐานศูนย์การเรียน พ.ศ. ๒๕๕๕ จำกัดสิทธิ (รวม 133,137,171/2565)",off:"สมพงษ์ / สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:115,num:"171/2565",lv:"M",sub:"สิทธิในการจัดการศึกษาขั้นพื้นฐาน กรณีกล่าวอ้างว่า หน่วยงานของรัฐลิดรอนสิทธิในการจัดการศึกษาของศูนย์การเรียนและบ้านเรียน (รวม 133,137,171/2565)",off:"สมพงษ์ / สิริวิมล",date:"",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:116,num:"203/2565",lv:"M",sub:"สิทธิเสรีภาพในชีวิตร่างกาย กรณีกล่าวอ้างว่าถูกผู้บังคับบัญชาคุกคามทางเพศ",off:"สมพงษ์",date:"2022-12-19",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ไม่ต้องติดตาม",fu:false},
+{id:117,num:"33/2566",lv:"M",sub:"สิทธิเด็ก กรณีสื่อมวลชนนำเสนอข่าวเด็กหายตัวไปจากบ้านพัก",off:"อัญชลี",date:"2023-03-07",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:118,num:"34/2566",lv:"M",sub:"สิทธิเด็ก อันเกี่ยวเนื่องกับสิทธิในการศึกษา กรณีขอให้คุ้มครองและประสานหน่วยงานเพื่อให้ได้รับการศึกษาขั้นพื้นฐานโดยครอบครัวอย่างต่อเนื่องในระดับมัธยมศึกษาตอนต้น",off:"สมพงษ์",date:"2023-03-13",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:119,num:"38/2566",lv:"M",sub:"สิทธิเด็ก อันเกี่ยวเนื่องกับสิทธิในการจัดการศึกษาขั้นพื้นฐาน กรณีกล่าวอ้างว่า ศูนย์การเรียนขององค์กรชุมชนและองค์กรเอกชนไม่ได้รับการจัดสรรเงินอุดหนุนรายหัวและเงินค่าอาหารกลางวัน",off:"สมพงษ์ / สิริวิมล",date:"2023-05-23",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:120,num:"46/2566",lv:"M",sub:"สิทธิและเสรีภาพในชีวิตร่างกายอันเกี่ยวเนื่องกับสิทธิเด็ก กรณีขอให้ตรวจสอบการถูกล่วงละเมิดทางเพศ",off:"สมพงษ์",date:"2023-04-25",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ไม่ต้องติดตาม",fu:false},
+{id:121,num:"47/2566",lv:"M",sub:"สิทธิทางการศึกษา กรณีกล่าวอ้างว่าไม่ได้รับอนุญาตให้จัดการศึกษาขั้นพื้นฐานโดยครอบครัว",off:"สมพงษ์",date:"2023-04-11",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:122,num:"51/2566",lv:"M",sub:"สิทธิในการศึกษา อันเกี่ยวเนื่องกับสิทธิเด็ก กรณีกล่าวอ้างว่า โรงเรียนบ้านนุเซะโปล้ อำเภออุ้มฝาง จังหวัดตาก ปฏิเสธรับเด็กในพื้นที่พักพิงชั่วคราวบ้านนุโพ เข้าเรียน",off:"อัญชลี",date:"2023-04-27",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:123,num:"59/2566",lv:"M",sub:"สิทธิเด็ก อันเกี่ยวเนื่องกับสิทธิในการจัดการศึกษาขั้นพื้นฐาน กรณีกล่าวอ้างว่า ศูนย์การเรียน มอวาคี อำเภอแม่วาง จังหวัดเชียงใหม่ ไม่ได้รับการจัดสรรเงินอุดหนุนรายหัว",off:"สมพงษ์ / สิริวิมล",date:"2023-05-23",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:124,num:"63/2566",lv:"M",sub:"สิทธิทางการศึกษา อันเกี่ยวเนื่องกับสิทธิเด็ก กรณีนางสาวธนลภย์ ผลัญชัย หรือ หยก ไม่มีชื่อในระบบการศึกษาของรัฐ",off:"สิริวิมล",date:"2023-07-17",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ประสานเสร็จแล้ว ไม่มีติดตาม",fu:false},
+{id:125,num:"72/2566",lv:"M",sub:"สิทธิเด็ก กรณีผู้บริหารและครู โรงเรียนวัดสะพานสูง บังคับตัดผมนักเรียนขัดต่อระเบียบกระทรวงศึกษา และลงโทษนักเรียนที่ไม่เหมาะสม",off:"ภารณี",date:"2023-06-09",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:126,num:"81/2566",lv:"M",sub:"สิทธิทางการศึกษา อันเกี่ยวเนื่องกับสิทธิเด็ก กรณีขอความช่วยเหลือเด็กไม่มีสัญชาติไทยให้ได้รับการศึกษา",off:"สมพงษ์",date:"2024-01-29",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"27 กค 67 180 วัน ส่ง 24 กค.67",fu:false},
+{id:127,num:"120/2566",lv:"M",sub:"สิทธิคนพิการ และสิทธิผู้สูงอายุ กรณีกล่าวอ้างว่า อบต.ห้วยยางโทน เรียกคืนเงินเบี้ยยังชีพผู้สูงอายุและเบี้ยยังชีพความพิการ",off:"อัญชลี",date:"2023-10-05",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:128,num:"135/2566",lv:"M",sub:"สิทธิเด็กและสิทธิทางการศึกษา อันเกี่ยวเนื่องกับสิทธิและสถานะบุคคล กรณีขอให้เร่งรัดหน่วยงานที่เกี่ยวข้องออกรหัส G แก่เด็กนักเรียนโรงเรียนบ้านป่าเด็ง อำเภอแก่งกระจาน จังหวัดเพชรบุรี",off:"สมพงษ์",date:"2023-11-09",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:129,num:"150/2566",lv:"M",sub:"สิทธิในสุขภาพ และศักดิ์ศรีความเป็นมนุษย์ กรณีกล่าวอ้างว่า นักเรียนในเครือจตุรมิตร ถูกบังคับให้ขึ้นแปรอักษรในสภาพอากาศที่ร้อนจัดติดต่อกันหลายชั่วโมง",off:"สิริวิมล",date:"2023-12-06",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:130,num:"151/2566",lv:"M",sub:"สิทธิในสุขภาพ และศักดิ์ศรีความเป็นมนุษย์ กรณีกล่าวอ้างว่า นักเรียนในเครือจตุรมิตร ถูกบังคับให้ขึ้นแปรอักษรในสภาพอากาศที่ร้อนจัดติดต่อกันหลายชั่วโมง",off:"สิริวิมล",date:"2023-12-06",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:131,num:"ข้อเสนอแนะ 11/2566",lv:"M",sub:"ข้อเสนอแนะมาตรการหรือแนวทางในการส่งเสริมและคุ้มครองสิทธิมนุษยชน เพื่อป้องกันและแก้ไขปัญหาการดูแลเด็กที่เติบโตสถานสงเคราะห์ทั้งภาครัฐและเอกชน",off:"สิริวิมล",date:"2023-06-07",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"27 ตค 66 ข้อเสนอแนะที่ 11/2566 ลว 13 พย 66",fu:false},
+{id:132,num:"10/2567",lv:"M",sub:"สิทธิสตรีและสิทธิแรงงาน กรณีลูกจ้างของหน่วยงานของรัฐวิสาหกิจถูกคุกคามทางเพศ ละเมิดหลักศาสนา และไม่ได้รับความเป็นธรรมจากการถูกย้ายที่ทำงาน",off:"อัญชลี",date:"2024-02-15",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:133,num:"ข้อเสนอแนะ 84/2567",lv:"M",sub:"ข้อเสนอแนะมาตรการหรือแนวทางในการส่งเสริมและคุ้มครองสิทธิมนุษยชน เพื่อป้องกันและแก้ไขปัญหาการจัดการการศึกษาขั้นพื้นฐานโดยครอบครัว",off:"สมพงษ์",date:"2023-06-07",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"6 พย 66",fu:false},
+{id:134,num:"124/2567",lv:"M",sub:"สิทธิเด็ก กรณีหน่วยงานของรัฐไม่ดำเนินการกรณีเด็กชายอ้างตนเป็นผู้วิเศษและสอนหลักธรรมในทางพระพุทธศาสนาที่บิดเบือน",off:"สมพงษ์",date:"2024-04-23",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ประสานเสร็จแล้ว ไม่มีติดตาม",fu:false},
+{id:135,num:"167/2567",lv:"M",sub:"กรณีขออุทธรณ์ผลการพิจารณาเรื่องร้องเรียนกรณีสายการบินไทยเวียตเจ็ทแอร์ปฏิเสธไม่ให้คนพิการทางการเคลื่อนไหวใช้บริการในการเดินทาง",off:"อัญชลี",date:"2024-06-13",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:136,num:"186/2567",lv:"M",sub:"สิทธิเด็กอันเกี่ยวกับสิทธิในการศึกษา กรณีขอความช่วยเหลือบุตรแรงงานชาวเมียนมาที่ติดตามแรงงานและบุตรที่เกิดในประเทศไทยไม่ได้รับการศึกษา จำนวน ๑๑๐ คน",off:"สมพงษ์",date:"2024-07-08",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ประสานแล้ว ไม่มีติดตาม",fu:false},
+{id:137,num:"198/2567",lv:"M",sub:"กรณีร้องเรียนว่าสำนักงานเขตพื้นที่การศึกษาประถมศึกษาขอนแก่น เขต ๑ ไม่จัดประชุมหารือการวัดผลและประเมินการจัดการศึกษาบ้านเรียน (Homeschool)",off:"สมพงษ์",date:"2024-07-11",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"ประสานแล้ว ไม่มีติดตาม",fu:false},
+{id:138,num:"214/2567",lv:"M",sub:"กรณีพนักงานของบริษัท ลาซาด้า จํากัด ถูกคุกคามทางเพศ และเลิกจ้างอย่างไม่เป็นธรรม",off:"อัญชลี",date:"2024-07-31",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:139,num:"216/2567",lv:"M",sub:"สิทธิเด็ก กรณีมีผู้ปกครองและข้าราชการครูนำเด็กมาทำคอนเทนต์ตามสื่อสังคมออนไลน์ โดยไม่ปกปิดอัตลักษณ์ของเด็ก",off:"สิริวิมล",date:"2024-07-30",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"27 ธค 67 180 วัน",fu:false},
+{id:140,num:"219/2567",lv:"M",sub:"กรณีร้องเรียนว่า ผู้ประกอบธุรกิจโรงแรมห้ามหญิงข้ามเพศเข้าใช้บริการในโรงแรม",off:"สิริวิมล",date:"2024-08-13",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"11 พย 90 วัน",fu:false},
+{id:141,num:"230/2567",lv:"M",sub:"กรณีร้องเรียนว่าผู้อำนวยการโรงเรียนเรียกเก็บเงินค่าตัดผมกับนักเรียนโดยไม่ชอบธรรม",off:"ภารณี",date:"2024-08-14",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"12 พย 90 วัน",fu:false},
+{id:142,num:"253/2567",lv:"M",sub:"กรณีร้องเรียนว่าขอความช่วยเหลือให้คุ้มครองเด็กสัญชาติพม่าของศูนย์การเรียนรู้มิตตาเย๊ะ บางกุ้ง จังหวัดสุราษฎร์ธานี ให้ได้รับสิทธิทางการศึกษา",off:"สมพงษ์",date:"2024-09-06",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"เสนอ กสม.กำกับ 31/3/2568",fu:false},
+{id:143,num:"336/2567",lv:"M",sub:"สิทธิเด็ก กรณีเจ้าหน้าที่สถานสงเคราะห์เด็กของมูลนิธิเอกชนแห่งหนึ่งในจังหวัดเชียงใหม่ ทำร้ายร่างกายเด็ก",off:"สิริวิมล",date:"2024-11-22",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"20 กพ 120 วัน",fu:false},
+{id:144,num:"51/2568",lv:"M",sub:"เทศบาลตำบลตลาดขวัญ อำเภอดอยสะเก็ด จังหวัดเชียงใหม่ ละเลยให้ผู้ประกอบกิจการบ่อขุดดินขุดดินเกินกว่าที่ขออนุญาต อันส่งผลกระทบต่อที่ดินแปลงข้างเคียง",off:"อัญชลี",date:"2025-03-07",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:145,num:"137/2568",lv:"M",sub:"สิทธิเด็ก กรณีการจัดแข่งขันมวยเด็ก",off:"สิริวิมล",date:"2025-06-10",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"4a",rpt:"",rdate:"",note:"30 มค",fu:false},
+{id:146,num:"149/2568",lv:"M",sub:"สิทธิเด็ก อันเกี่ยวเนื่องกับสิทธิและเสรีภาพในชีวิตร่างกาย กรณีวัดใหม่สุคนธาราม จังหวัดนครปฐม จำลองการประสูติของพระพุทธเจ้าด้วยการให้เด็กยืนบนขบวนรถแห่ ในลักษณะที่ไม่เหมาะสม",off:"สมพงษ์",date:"2025-06-25",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:147,num:"150/2568",lv:"M",sub:"การเลือกปฏิบัติต่อบุคคล อันเกี่ยวเนื่องกับสิทธิและความเสมอภาคทางเพศและสิทธิแรงงาน กรณีร้องเรียนว่าถูกบริษัทเลือกปฏิบัติโดยไม่เป็นธรรมต่อบุคคลผู้มีความหลากหลายทางเพศและเลิกจ้างงานโดยไม่เป็นธรรม",off:"สมพงษ์",date:"2025-06-25",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:148,num:"182/2568",lv:"M",sub:"สิทธิชุมชนและสิทธิในที่ดิน กรณีร้องเรียนขอให้มีการทบทวนโครงการบรรเทาอุทกภัยและบริหารจัดการน้ำพื้นที่ตำบลท่าชนะ อำเภอท่าชนะ จังหวัดสุราษฎร์ธานี",off:"อัญชลี",date:"2025-07-22",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"4a",rpt:"",rdate:"",note:"",fu:false},
+{id:149,num:"197/2568",lv:"M",sub:"การคุกคามทางเพศในโลกแห่งการทำงาน กรณีร้องเรียนว่า หัวหน้าแผนกการตลาด สังกัดมหาวิทยาลัยศรีปทุม มีพฤติกรรมคุกคามทางเพศผู้ใต้บังคับบัญชา",off:"สิริวิมล",date:"2025-08-22",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:150,num:"327/2568",lv:"M",sub:"สิทธิเด็กและสิทธิทางการศึกษา กรณีร้องเรียนว่าโรงเรียนลงโทษนักเรียนด้วยการไล่ออก",off:"ภารณี",date:"2025-12-08",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"4a",rpt:"",rdate:"",note:"",fu:false},
+{id:151,num:"328/2568",lv:"M",sub:"สิทธิเด็กและสิทธิทางการศึกษา กรณีร้องเรียนว่าโรงเรียนลงโทษนักเรียนด้วยการไล่ออก (อีกคำร้อง)",off:"สมพงษ์",date:"2025-12-04",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"6",rpt:"",rdate:"",note:"",fu:false},
+{id:152,num:"11/2569",lv:"M",sub:"กรณีร้องเรียนว่าได้รับผลกระทบจากการประกอบกิจการโรงงานรีไซเคิลและหลอมโลหะ",off:"อัญชลี",date:"2026-01-19",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"2",rpt:"",rdate:"",note:"",fu:false},
+{id:153,num:"28/2569",lv:"M",sub:"กรณีร้องเรียนว่า โรงเรียนนานาชาติแอสคอตมีการปฏิบัติที่ไม่เหมาะสมต่อเด็กและการให้ออกจากโรงเรียนกลางคันโดยไม่เป็นธรรม",off:"สมพงษ์",date:"2026-01-28",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"4a",rpt:"",rdate:"",note:"",fu:false},
+{id:154,num:"42/2569",lv:"M",sub:"สิทธิเด็ก อันเกี่ยวเนื่องกับสิทธิทางการศึกษาและการเลือกปฏิบัติ กรณีร้องเรียนว่า โรงเรียนปิยะจิตวิทยาเชิญให้เด็กนักเรียนลาออกจากโรงเรียนโดยไม่เป็นธรรม",off:"สมพงษ์",date:"2026-02-12",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"2",rpt:"",rdate:"",note:"",fu:false},
+{id:155,num:"45/2569",lv:"M",sub:"สิทธิเด็ก อันเกี่ยวเนื่องกับสิทธิและเสรีภาพในชีวิตร่างกาย กรณีร้องเรียนว่า เด็กนักเรียนของโรงเรียนราชบพิธได้รับบาดเจ็บสาหัสจนสูญเสียการมองเห็นจากกิจกรรมซ้อมกระบี่กระบอง",off:"สิริวิมล",date:"2026-02-17",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"2",rpt:"",rdate:"",note:"",fu:false},
+{id:156,num:"48/2569",lv:"M",sub:"สิทธิผู้สูงอายุ อันเกี่ยวเนื่องกับสิทธิในการทำงาน กรณีหน่วยงานศูนย์บริการสาธารณสุข ๕๖ ทับเจริญ ออกประกาศหลักเกณฑ์การจ้างบุคคลภายนอกช่วยปฏิบัติงานโดยจำกัดอายุการว่าจ้างบุคคลไม่เกิน ๖๐ ปี",off:"อัญชลี",date:"2026-02-23",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"3",rpt:"",rdate:"",note:"",fu:false},
+{id:157,num:"105/2569",lv:"M",sub:"กรณีร้องเรียนว่าธนาคารกรุงศรีอยุธยา จำกัด (มหาชน) ไม่ให้ผู้สูงอายุสมัครใช้งานแอปพลิเคชันออนไลน์ของธนาคาร",off:"สมพงษ์",date:"2026-04-29",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"1",rpt:"",rdate:"",note:"",fu:false},
+{id:158,num:"144/2569",lv:"M",sub:"กรณีร้องเรียนว่าบุคลากรทางการศึกษามีพฤติกรรมไม่เหมาะสม และโรงเรียนบังคับให้ย้ายโรงเรียน",off:"สิริวิมล",date:"2026-05-27",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"1",rpt:"",rdate:"",note:"",fu:false},
+{id:159,num:"179/2569",lv:"M",sub:"สิทธิเด็กและสิทธิทางการศึกษา กรณีร้องเรียนว่า โรงเรียนไม่ให้โอกาสนักเรียนมีสิทธิสอบและแก้ไขผลการเรียน รวมทั้งจำหน่ายนักเรียนออกจากระบบการศึกษา",off:"ภารณี",date:"2026-06-11",ext:0,ext2:0,dd1_ov:"",dd2_ov:"",d3:"",d4:"",st:"1",rpt:"",rdate:"",note:"",fu:false},
+];
+
+let recs=[...DEFAULT_RECS], filtered=[...recs], eid=null, stid=null;
+
+// ─── Save / Load (manual save only — no auto-save) ────────────────────────────
+async function doSave(explicit){
+  const state={recs};
+  const ok=await store.set(state);
+  const now=new Date();
+  const t=now.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+  const el=document.getElementById('saveState');
+  if(ok){el.textContent=(explicit?'💾 ':'🔄 ')+'บันทึกล่าสุด: '+t+' น. ✓';}
+  else{el.textContent='⚠️ บันทึกไม่สำเร็จ (session นี้เท่านั้น)';}
+}
+async function loadSaved(){
+  const el=document.getElementById('saveState');
+  try{
+    const raw=await store.get();
+    if(raw){
+      const state=JSON.parse(raw);
+      if(state&&Array.isArray(state.recs)&&state.recs.length){
+        recs=state.recs;
+        el.textContent='✅ โหลดข้อมูลที่บันทึกไว้แล้ว';
+      } else {el.textContent='📋 เริ่มต้นด้วยข้อมูลเริ่มต้น';}
+    } else {el.textContent='📋 เริ่มต้นด้วยข้อมูลเริ่มต้น';}
+  } catch(e){el.textContent='📋 เริ่มต้นด้วยข้อมูลเริ่มต้น';}
+  recomputeOfficers();ft();
+}
+
+// ─── acEdit (auto-calc deadlines in edit modal) ────────────────────────────────
+function acEdit(){
+  const d=document.getElementById('e_d').value;
+  const lv=document.getElementById('e_lv').value;
+  const ext1=parseInt(document.getElementById('e_ext').value)||0;
+  const ext2=parseInt(document.getElementById('e_ext2').value)||0;
+  if(!d)return;
+  const f=(DF[lv]||90)+ext1;
+  document.getElementById('e_d1').value=addD(d,f)||'';
+  document.getElementById('e_d2').value=addD(d,f+DW+ext2)||'';
+}
+document.getElementById('e_lv').addEventListener('change',acEdit);
+
+// ─── Render stats bar ─────────────────────────────────────────────────────────
+function renderSb(){
+  const t=recs.length,ip=recs.filter(r=>!ST[r.st].done).length,dn=recs.filter(r=>ST[r.st].done).length;
+  const over=recs.filter(r=>{if(ST[r.st].remDone)return false;const d=remDiff(r);return d!==null&&d<0;}).length;
+  document.getElementById('sb').innerHTML=`
+    <div class="sc"><div class="n">${t}</div><div class="l">ทั้งหมด</div></div>
+    <div class="sc"><div class="n" style="color:#3b82f6">${ip}</div><div class="l">ดำเนินการ</div></div>
+    <div class="sc"><div class="n" style="color:#16a34a">${dn}</div><div class="l">เสร็จสิ้น</div></div>
+    <div class="sc"><div class="n" style="color:#dc2626">${over}</div><div class="l">เกินกำหนด</div></div>
+    <div class="sc"><div class="n">${recs.filter(r=>r.fu).length}</div><div class="l">ติดตามจบ</div></div>
+    <div class="sc"><div class="n">${recs.filter(r=>r.lv==='M').length}</div><div class="l">ระดับ M</div></div>
+    <div class="sc"><div class="n">${recs.filter(r=>r.lv==='L'||r.lv==='XL').length}</div><div class="l">ระดับ L/XL</div></div>
+  `;
+}
+
+// ─── Render table ─────────────────────────────────────────────────────────────
+function renderTb(){
+  const tbd=document.getElementById('tbd');
+  if(!filtered.length){tbd.innerHTML=`<tr><td colspan="15" style="text-align:center;padding:24px;color:var(--color-text-tertiary)">ไม่พบข้อมูล</td></tr>`;return;}
+  let html='',lastYr='';
+  filtered.forEach((r,i)=>{
+    const yr=getYr(r.num);
+    if(yr&&yr!==lastYr){html+=`<tr><td class="yr-grp" colspan="15">ปี พ.ศ. ${yr}</td></tr>`;lastYr=yr;}
+    const s=ST[r.st];
+    const{dd1,dd2}=calcDD(r);
+    const rc=rowCls(r);
+    html+=`<tr class="${rc}">
+      <td style="text-align:center;font-size:11px;opacity:.7">${i+1}</td>
+      <td style="font-weight:600;font-size:12px;max-width:90px"><div class="ied" contenteditable="true" data-id="${r.id}" data-f="num" onblur="siDiv(this)" style="font-weight:600;white-space:normal;word-break:break-word;line-height:1.35">${r.num}</div></td>
+      <td style="text-align:center"><span class="b${r.lv}">${r.lv}</span></td>
+      <td style="font-size:11.5px;line-height:1.45;max-width:200px;word-break:break-word"><div class="ied" contenteditable="true" data-id="${r.id}" data-f="sub" onblur="siDiv(this)" style="white-space:normal;word-break:break-word">${r.sub}</div></td>
+      <td>
+        <select class="ied" data-id="${r.id}" data-f="off" onchange="offInline(this)" style="font-size:12px;padding:0;border:none;background:transparent;color:inherit;cursor:pointer;width:84px;white-space:normal;word-break:break-word;overflow-wrap:break-word">
+          <option value="">-</option>
+          ${officers.map(o=>`<option ${r.off===o?'selected':''}>${o}</option>`).join('')}
+          <option value="__custom__" ${!officers.concat(['']).includes(r.off)?'selected':''}>
+            ${!officers.concat(['']).includes(r.off)?r.off:'+ พิมพ์ชื่อใหม่...'}
+          </option>
+        </select>
+      </td>
+      <td><input type="date" class="ied" data-id="${r.id}" data-f="date" value="${r.date||''}" onblur="si(this)" style="font-size:11px;width:110px"></td>
+      <td style="font-size:11px">${ST[r.st].done?'<span class="cd-done">-</span>':fmtDCE(dd1)}</td>
+      <td style="font-size:11px">${ST[r.st].done?'<span class="cd-done">-</span>':fmtDCE(dd2)}</td>
+      <td>${remainCell(r)}</td>
+      <td><input type="date" class="ied" data-id="${r.id}" data-f="d3" value="${r.d3||''}" onblur="si(this)" style="font-size:11px;width:110px"></td>
+      <td><input type="date" class="ied" data-id="${r.id}" data-f="d4" value="${r.d4||''}" onblur="si(this)" style="font-size:11px;width:110px"></td>
+      <td><span class="sp ${s.c}" onclick="openSt(${r.id})" title="คลิกเพื่ออัปเดต" style="font-size:11px">${s.l}</span></td>
+      <td><input class="ied" data-id="${r.id}" data-f="rpt" value="${r.rpt||''}" onblur="si(this)" style="font-size:11px;white-space:normal;word-break:break-word;overflow-wrap:break-word;min-width:70px;width:100%"></td>
+      <td style="text-align:center"><button class="fu-btn ${r.fu?'fu-green':'fu-red'}" onclick="toggleFu(${r.id})">${r.fu?'✓ เสร็จ':'รอ'}</button></td>
+      <td style="white-space:nowrap;text-align:center">
+        <button class="ib" onclick="openEdit(${r.id})" title="แก้ไข">✏️</button>
+        <button class="ib" onclick="delR(${r.id})" title="ลบ" style="color:#ef4444">🗑</button>
+      </td>
+    </tr>`;
+  });
+  tbd.innerHTML=html;
+}
+
+// ─── Inline edit helpers ──────────────────────────────────────────────────────
+function si(el){
+  const id=parseInt(el.dataset.id),f=el.dataset.f;
+  const r=recs.find(x=>x.id===id);if(r){r[f]=el.value.trim();}
+  ft();
+}
+function siDiv(el){
+  const id=parseInt(el.dataset.id),f=el.dataset.f;
+  const r=recs.find(x=>x.id===id);if(r){r[f]=(el.innerText||el.textContent||'').trim();}
+  ft();
+}
+function offInline(el){
+  if(el.value==='__custom__'){
+    const name=(prompt('กรอกชื่อผู้รับผิดชอบใหม่:')||'').trim();
+    if(name){const id=parseInt(el.dataset.id);const r=recs.find(x=>x.id===id);if(r)r.off=name;recomputeOfficers();}
+    ft();
+  } else {si(el);recomputeOfficers();}
+}
+function toggleFu(id){const r=recs.find(x=>x.id===id);if(r)r.fu=!r.fu;ft();}
+
+// ─── Filter ───────────────────────────────────────────────────────────────────
+function ft(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const fst=document.getElementById('fst').value;
+  const flv=document.getElementById('flv').value;
+  const foff=document.getElementById('foff').value;
+  filtered=recs.filter(r=>{
+    const mq=!q||(r.num+r.sub+r.off).toLowerCase().includes(q);
+    const ms=fst===''||r.st===fst;
+    const ml=!flv||r.lv===flv;
+    const my=!selectedYrs.length||selectedYrs.some(y=>r.num.includes(y));
+    const mo=!foff||r.off.includes(foff);
+    return mq&&ms&&ml&&my&&mo;
+  });
+  renderTb();renderSb();
+}
+
+// ─── Officer select handling (modal) ─────────────────────────────────────────
+function handleOffSelect(pfx){
+  const v=document.getElementById(`${pfx}_o_sel`).value;
+  document.getElementById(`${pfx}_o_cus`).style.display=v==='__custom__'?'block':'none';
+}
+function getOff(pfx){
+  const v=document.getElementById(`${pfx}_o_sel`).value;
+  if(v==='__custom__')return document.getElementById(`${pfx}_o_cus`).value.trim();
+  return v;
+}
+function setOff(pfx,val){
+  rebuildOffModal(pfx);
+  const sel=document.getElementById(`${pfx}_o_sel`);
+  const cus=document.getElementById(`${pfx}_o_cus`);
+  if(officers.includes(val)){sel.value=val;cus.style.display='none';}
+  else if(val){sel.value='__custom__';cus.style.display='block';cus.value=val;}
+  else{sel.value='';cus.style.display='none';}
+}
+
+// ─── ADD ──────────────────────────────────────────────────────────────────────
+function openAdd(){
+  document.getElementById('mtitle').textContent='เพิ่มคำร้องใหม่';
+  ['f_n','f_s','f_nt','f_o_cus'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f_d').value='';
+  document.getElementById('f_lv').value='M';
+  document.getElementById('f_st').value='0';
+  setOff('f','');
+  document.getElementById('amd').classList.add('open');
+}
+function closeA(){document.getElementById('amd').classList.remove('open');}
+function saveR(){
+  const num=document.getElementById('f_n').value.trim();
+  const sub=document.getElementById('f_s').value.trim();
+  if(!num||!sub){alert('กรุณากรอกเลขคำร้องและเรื่อง');return;}
+  const off=getOff('f');
+  const newRec={id:Date.now(),num,lv:document.getElementById('f_lv').value,sub,
+    off,date:document.getElementById('f_d').value,
+    ext:0,ext2:0,dd1_ov:'',dd2_ov:'',d3:'',d4:'',
+    st:document.getElementById('f_st').value,
+    rpt:'',rdate:'',note:document.getElementById('f_nt').value.trim(),fu:false};
+  recs.push(newRec);
+  recs.sort(numSort);
+  recomputeOfficers();
+  closeA();ft();
+}
+
+// ─── EDIT ─────────────────────────────────────────────────────────────────────
+function openEdit(id){
+  const r=recs.find(x=>x.id===id);if(!r)return;
+  eid=id;
+  document.getElementById('etitle').textContent='แก้ไขคำร้อง '+r.num;
+  document.getElementById('e_n').value=r.num;
+  document.getElementById('e_lv').value=r.lv;
+  document.getElementById('e_s').value=r.sub;
+  setOff('e',r.off||'');
+  document.getElementById('e_d').value=r.date||'';
+  document.getElementById('e_ext').value=r.ext||0;
+  document.getElementById('e_ext2').value=r.ext2||0;
+  const{dd1,dd2}=calcDD(r);
+  document.getElementById('e_d1').value=r.dd1_ov||dd1||'';
+  document.getElementById('e_d2').value=r.dd2_ov||dd2||'';
+  document.getElementById('e_d3').value=r.d3||'';
+  document.getElementById('e_d4').value=r.d4||'';
+  document.getElementById('e_st').value=r.st;
+  document.getElementById('e_r').value=r.rpt||'';
+  document.getElementById('e_rd').value=r.rdate||'';
+  document.getElementById('e_nt').value=r.note||'';
+  document.getElementById('emd').classList.add('open');
+}
+function closeE(){document.getElementById('emd').classList.remove('open');eid=null;}
+function saveEdit(){
+  const r=recs.find(x=>x.id===eid);if(!r)return;
+  const off=getOff('e');
+  r.num=document.getElementById('e_n').value.trim();
+  r.lv=document.getElementById('e_lv').value;
+  r.sub=document.getElementById('e_s').value.trim();
+  r.off=off||'';
+  r.date=document.getElementById('e_d').value;
+  r.ext=parseInt(document.getElementById('e_ext').value)||0;
+  r.ext2=parseInt(document.getElementById('e_ext2').value)||0;
+  r.dd1_ov=document.getElementById('e_d1').value;
+  r.dd2_ov=document.getElementById('e_d2').value;
+  r.d3=document.getElementById('e_d3').value;
+  r.d4=document.getElementById('e_d4').value;
+  r.st=document.getElementById('e_st').value;
+  r.rpt=document.getElementById('e_r').value.trim();
+  r.rdate=document.getElementById('e_rd').value.trim();
+  r.note=document.getElementById('e_nt').value.trim();
+  recs.sort(numSort);
+  recomputeOfficers();
+  closeE();ft();
+}
+function delR(id){
+  if(!confirm('ต้องการลบคำร้องนี้ใช่หรือไม่?'))return;
+  recs=recs.filter(r=>r.id!==id);
+  recomputeOfficers();
+  ft();
+}
+
+// ─── STATUS MODAL ─────────────────────────────────────────────────────────────
+function openSt(id){
+  stid=id;
+  const r=recs.find(x=>x.id===id);if(!r)return;
+  document.getElementById('stSub').textContent=`คำร้อง ${r.num} · สถานะปัจจุบัน: ${ST[r.st].l}`;
+  const cur=r.st;
+  let html='';
+  ['0','1','2','3','4'].forEach(k=>html+=mkOpt(k,r,cur));
+  const subOpen=cur==='4'||cur==='4a'||cur==='4b';
+  html+=`<div class="sm-sub ${subOpen?'show':''}" id="subOpts">`;
+  html+=mkOpt('4a',r,cur);
+  html+=mkOpt('4b',r,cur);
+  html+='</div>';
+  html+=mkOpt('5',r,cur);
+  html+=mkOpt('6',r,cur);
+  document.getElementById('stOpts').innerHTML=html;
+  document.getElementById('smd').classList.add('open');
+}
+function mkOpt(k,r,cur){
+  const s=ST[k],isCur=k===cur;
+  const lbl=k==='4a'?'5.1':k==='4b'?'5.2':k.length===1?(parseInt(k)+1):k;
+  return`<button onclick="setSt('${k}')" class="sm-opt ${isCur?'cur':''}">
+    <span class="b${r.lv}" style="padding:1px 4px;font-size:10px">${lbl}</span>${s.l}
+    ${isCur?'<span style="margin-left:auto;font-size:10px;color:#60a5fa">● ปัจจุบัน</span>':''}
+  </button>`;
+}
+function setSt(k){
+  const r=recs.find(x=>x.id===stid);if(!r)return;
+  if(k==='4'){
+    r.st='4';
+    document.getElementById('stSub').textContent=`คำร้อง ${r.num} · เลือกข้อ 5.1 หรือ 5.2 ด้านล่าง (หรือปิดหน้าต่างเพื่อคงไว้ที่ข้อ 5)`;
+    openSt(stid);return;
+  }
+  r.st=k;closeSt();ft();
+}
+function closeSt(){document.getElementById('smd').classList.remove('open');stid=null;}
+
+// ─── Modal backdrop close ─────────────────────────────────────────────────────
+['amd','emd','smd'].forEach(id=>{
+  document.getElementById(id).addEventListener('click',e=>{if(e.target===e.currentTarget)document.getElementById(id).classList.remove('open');});
+});
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+initStSelects();
+loadSaved();
+</script>
